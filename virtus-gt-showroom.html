@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARAGE 01 — Car Accessories Showroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#15171B;
+    --panel:#1D2025;
+    --panel-2:#22262C;
+    --line:#31373F;
+    --chrome:#AEB6BF;
+    --paper:#F2EFE7;
+    --gt-red:#D8102A;
+    --gt-red-dim:#8C0A1C;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--asphalt);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--gt-red);color:var(--paper);}
+  :focus-visible{outline:2px solid var(--gt-red); outline-offset:3px;}
+
+  .display{font-family:'Bebas Neue',sans-serif; letter-spacing:0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,23,27,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:0.06em;
+  }
+  .logo .dot{width:10px;height:10px;background:var(--gt-red);border-radius:1px;display:inline-block;}
+  .nav-links{display:flex; gap:36px; align-items:center;}
+  .nav-links a{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.12em; color:var(--chrome);
+    font-weight:600; transition:color .2s;
+    padding:4px 0; border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover{color:var(--paper); border-color:var(--gt-red);}
+  .nav-cta{
+    background:var(--gt-red); color:var(--paper); padding:11px 22px;
+    font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;
+    border-radius:var(--radius); border:1px solid var(--gt-red); transition:.2s;
+  }
+  .nav-cta:hover{background:transparent; color:var(--gt-red);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--paper); font-size:26px; cursor:pointer;}
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:120px 0 90px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(216,16,42,0.16), transparent 60%),
+      var(--asphalt);
+  }
+  .hero-grid{
+    position:absolute; inset:0; opacity:0.35;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em;
+    color:var(--gt-red); text-transform:uppercase; margin-bottom:26px;
+    border:1px solid var(--gt-red-dim); padding:7px 14px; border-radius:var(--radius);
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--gt-red);border-radius:50%;}
+  h1.hero-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(52px, 8vw, 108px);
+    line-height:0.92;
+    letter-spacing:0.01em;
+    max-width:900px;
+  }
+  h1.hero-title .accent{color:var(--gt-red);}
+  .hero-sub{
+    margin-top:26px; max-width:520px; color:var(--chrome); font-size:17px; line-height:1.65;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;
+    border-radius:var(--radius); transition:.2s; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gt-red); color:var(--paper);}
+  .btn-primary:hover{background:#B80D24;}
+  .btn-ghost{border-color:var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--chrome);}
+
+  .hero-stats{
+    margin-top:80px; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--line);
+  }
+  .hero-stats div{padding:22px 24px 0; border-right:1px solid var(--line);}
+  .hero-stats div:last-child{border-right:none;}
+  .hero-stats .num{font-family:'Bebas Neue',sans-serif; font-size:38px; color:var(--paper);}
+  .hero-stats .lbl{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--chrome); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px;}
+  @media (max-width:700px){
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .hero-stats div{margin-top:20px;}
+  }
+
+  /* ===== SECTION LABEL ===== */
+  .section{padding:100px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:48px; flex-wrap:wrap;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gt-red);
+    text-transform:uppercase; letter-spacing:0.14em; margin-bottom:14px; display:block;
+  }
+  .section-title{font-family:'Bebas Neue',sans-serif; font-size:clamp(34px,4.5vw,54px); line-height:1;}
+  .section-desc{color:var(--chrome); max-width:420px; font-size:15px;}
+
+  /* ===== BRAND STRIP ===== */
+  .brand-strip{border-bottom:1px solid var(--line); background:var(--panel);}
+  .brand-row{
+    display:flex; gap:0; overflow-x:auto; scrollbar-width:none;
+  }
+  .brand-row::-webkit-scrollbar{display:none;}
+  .brand-chip{
+    flex:0 0 auto; padding:26px 30px; border-right:1px solid var(--line);
+    font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:0.04em;
+    color:var(--chrome); cursor:pointer; transition:.2s; white-space:nowrap;
+    background:none; border-top:none; border-bottom:none; border-left:none;
+  }
+  .brand-chip:hover{color:var(--paper); background:var(--panel-2);}
+  .brand-chip.active{color:var(--paper); background:var(--asphalt); box-shadow:inset 0 -3px 0 var(--gt-red);}
+  .brand-chip .tag-vw{color:var(--gt-red); font-family:'JetBrains Mono',monospace; font-size:10px; vertical-align:super; margin-left:4px;}
+
+  /* ===== VIRTUS SPOTLIGHT ===== */
+  .spotlight{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;
+  }
+  @media (max-width:900px){.spotlight{grid-template-columns:1fr; gap:50px;}}
+
+  .blueprint{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:40px; position:relative;
+  }
+  .blueprint-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--chrome);
+    display:flex; justify-content:space-between; margin-bottom:24px; text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .blueprint svg{width:100%; height:auto; display:block;}
+  .pin{
+    fill:var(--asphalt); stroke:var(--gt-red); stroke-width:1.5;
+  }
+  .pin-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px; fill:var(--gt-red); font-weight:600;
+  }
+
+  .spec-list{display:flex; flex-direction:column;}
+  .spec-item{
+    display:grid; grid-template-columns:44px 1fr; gap:18px;
+    padding:22px 0; border-bottom:1px solid var(--line);
+  }
+  .spec-item:first-child{padding-top:0;}
+  .spec-num{font-family:'Bebas Neue',sans-serif; font-size:30px; color:var(--gt-red); line-height:1;}
+  .spec-zone{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--chrome); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;}
+  .spec-name{font-size:16px; font-weight:600; color:var(--paper);}
+  .spec-code{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--chrome); margin-top:4px;}
+
+  /* ===== CATALOGUE ===== */
+  .catalogue{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .filters{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px;}
+  .filter-group{display:flex; flex-direction:column; gap:8px;}
+  .filter-label{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--chrome); text-transform:uppercase; letter-spacing:0.1em;}
+  select{
+    background:var(--asphalt); color:var(--paper); border:1px solid var(--line);
+    padding:12px 16px; font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600;
+    border-radius:var(--radius); cursor:pointer; min-width:180px;
+  }
+  select:focus-visible{outline:2px solid var(--gt-red);}
+
+  .chip-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:44px;}
+  .cat-chip{
+    padding:9px 16px; border:1px solid var(--line); border-radius:20px;
+    font-size:12.5px; font-weight:600; color:var(--chrome); cursor:pointer; transition:.2s;
+    background:transparent;
+  }
+  .cat-chip:hover{border-color:var(--chrome); color:var(--paper);}
+  .cat-chip.active{background:var(--gt-red); border-color:var(--gt-red); color:var(--paper);}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--asphalt); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; transition:.2s; display:flex; flex-direction:column; gap:14px;
+  }
+  .card:hover{border-color:var(--gt-red); transform:translateY(-3px);}
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .card-brand{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--gt-red); text-transform:uppercase; letter-spacing:0.08em;}
+  .card-cat{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--chrome);}
+  .card-name{font-size:17px; font-weight:700; line-height:1.3;}
+  .card-model{font-size:13px; color:var(--chrome);}
+  .card-foot{display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px; border-top:1px solid var(--line);}
+  .card-code{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--chrome);}
+  .card-fit{font-size:11px; font-weight:700; color:var(--paper); background:var(--panel-2); padding:5px 10px; border-radius:20px;}
+
+  .empty{padding:60px 0; text-align:center; color:var(--chrome); font-family:'JetBrains Mono',monospace; font-size:13px;}
+
+  /* ===== CATEGORY OVERVIEW ===== */
+  .cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.cat-grid{grid-template-columns:1fr;}}
+  .cat-cell{background:var(--asphalt); padding:38px 30px; transition:.2s;}
+  .cat-cell:hover{background:var(--panel);}
+  .cat-index{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gt-red); margin-bottom:16px;}
+  .cat-title{font-family:'Bebas Neue',sans-serif; font-size:26px; margin-bottom:10px;}
+  .cat-desc{color:var(--chrome); font-size:14px;}
+
+  /* ===== CTA ===== */
+  .cta-band{
+    padding:90px 0; text-align:center;
+    background:linear-gradient(180deg, var(--asphalt), var(--panel));
+    border-bottom:1px solid var(--line);
+  }
+  .cta-band h2{font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5.5vw,64px); max-width:720px; margin:0 auto 18px;}
+  .cta-band p{color:var(--chrome); max-width:480px; margin:0 auto 36px;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:56px 0 40px;}
+  .foot-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:40px; border-bottom:1px solid var(--line);}
+  .foot-col h4{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--chrome); margin-bottom:16px;}
+  .foot-col a{display:block; font-size:14px; color:var(--paper); margin-bottom:10px; opacity:0.85;}
+  .foot-col a:hover{color:var(--gt-red); opacity:1;}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:28px; font-size:12.5px; color:var(--chrome); flex-wrap:wrap; gap:12px;}
+
+  .fade-in{animation:fadeIn .7s ease both;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>GARAGE 01</div>
+    <div class="nav-links">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#virtus">Virtus GT</a>
+      <a href="#categories">Categories</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#catalogue" class="nav-cta">Browse Parts</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner fade-in">
+    <span class="eyebrow">All makes · All models · One counter</span>
+    <h1 class="hero-title">GEAR UP<br>YOUR <span class="accent">RIDE.</span></h1>
+    <p class="hero-sub">A single catalogue for every accessory your car will ever need — exterior styling, interior comfort, lighting, protection and performance — with a dedicated bay for the Volkswagen Virtus GT.</p>
+    <div class="hero-actions">
+      <a href="#virtus" class="btn btn-primary">Explore Virtus GT Bay →</a>
+      <a href="#catalogue" class="btn btn-ghost">Shop All Brands</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">22+</div><div class="lbl">Brands stocked</div></div>
+      <div><div class="num">140+</div><div class="lbl">Models fitted</div></div>
+      <div><div class="num">6</div><div class="lbl">Accessory zones</div></div>
+      <div><div class="num">GT</div><div class="lbl">Virtus spec bay</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="brand-strip">
+  <div class="wrap" style="padding:0;">
+    <div class="brand-row" id="brandRow">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</div>
+
+<section class="section" id="virtus">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Featured Bay / 01</span>
+        <h1 class="section-title">Volkswagen Virtus GT</h1>
+      </div>
+      <p class="section-desc">Six fitment zones, mapped like a workshop spec sheet — from the honeycomb grille up front to the 4-fin diffuser out back.</p>
+    </div>
+
+    <div class="spotlight">
+      <div class="blueprint">
+        <div class="blueprint-label"><span>FIG. 01 — VIRTUS GT / SEDAN</span><span>SCALE N.T.S.</span></div>
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- car silhouette (simplified sedan profile) -->
+          <path d="M40 190 C40 170 55 168 75 165 L110 130 C122 112 145 100 175 98 L360 98 C388 100 405 112 418 130 L455 165 C478 168 495 172 505 190 L505 205 C505 212 500 216 492 216 L465 216 C465 200 452 188 436 188 C420 188 407 200 407 216 L165 216 C165 200 152 188 136 188 C120 188 107 200 107 216 L60 216 C50 216 40 210 40 200 Z"
+            fill="none" stroke="var(--chrome)" stroke-width="1.4" opacity="0.55"/>
+          <circle cx="136" cy="216" r="26" fill="none" stroke="var(--chrome)" stroke-width="1.4" opacity="0.55"/>
+          <circle cx="436" cy="216" r="26" fill="none" stroke="var(--chrome)" stroke-width="1.4" opacity="0.55"/>
+          <line x1="175" y1="98" x2="185" y2="165" stroke="var(--chrome)" stroke-width="1" opacity="0.35"/>
+          <line x1="360" y1="98" x2="350" y2="165" stroke="var(--chrome)" stroke-width="1" opacity="0.35"/>
+          <line x1="267" y1="98" x2="267" y2="165" stroke="var(--chrome)" stroke-width="1" opacity="0.35"/>
+
+          <!-- pins: 01 front grille -->
+          <circle class="pin" cx="55" cy="175" r="8"/>
+          <text class="pin-label" x="30" y="150">01</text>
+          <line x1="55" y1="175" x2="55" y2="160" stroke="var(--gt-red)" stroke-width="1"/>
+
+          <!-- 02 cabin -->
+          <circle class="pin" cx="267" cy="120" r="8"/>
+          <text class="pin-label" x="257" y="95">02</text>
+          <line x1="267" y1="120" x2="267" y2="105" stroke="var(--gt-red)" stroke-width="1"/>
+
+          <!-- 03 rear diffuser -->
+          <circle class="pin" cx="495" cy="195" r="8"/>
+          <text class="pin-label" x="500" y="235">03</text>
+          <line x1="495" y1="195" x2="495" y2="222" stroke="var(--gt-red)" stroke-width="1"/>
+
+          <!-- 04 headlamp -->
+          <circle class="pin" cx="105" cy="135" r="8"/>
+          <text class="pin-label" x="60" y="115">04</text>
+          <line x1="105" y1="135" x2="80" y2="120" stroke="var(--gt-red)" stroke-width="1"/>
+
+          <!-- 05 exhaust -->
+          <circle class="pin" cx="470" cy="210" r="8"/>
+          <text class="pin-label" x="475" y="255">05</text>
+          <line x1="470" y1="210" x2="470" y2="240" stroke="var(--gt-red)" stroke-width="1"/>
+
+          <!-- 06 floor -->
+          <circle class="pin" cx="220" cy="200" r="8"/>
+          <text class="pin-label" x="195" y="245">06</text>
+          <line x1="220" y1="200" x2="220" y2="230" stroke="var(--gt-red)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-item">
+          <div class="spec-num">01</div>
+          <div><div class="spec-zone">Front Fascia</div><div class="spec-name">Gloss-black honeycomb grille insert</div><div class="spec-code">PART 5JP-853-651 · Fits GT 1.5L TSI</div></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-num">02</div>
+          <div><div class="spec-zone">Cabin</div><div class="spec-name">GT red-stitch leatherette seat covers</div><div class="spec-code">PART 5JP-061-603-B · Honeycomb weave</div></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-num">03</div>
+          <div><div class="spec-zone">Rear</div><div class="spec-name">4-fin gloss diffuser, ABS moulded</div><div class="spec-code">PART 5JP-807-521 · Bolt-on, no cutting</div></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-num">04</div>
+          <div><div class="spec-zone">Lighting</div><div class="spec-name">Sequential LED DRL strip kit</div><div class="spec-code">PART 5JP-941-699 · Plug and play</div></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-num">05</div>
+          <div><div class="spec-zone">Underbody</div><div class="spec-name">Chrome-tip dual exhaust finishers</div><div class="spec-code">PART 5JP-253-115 · Stainless steel</div></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-num">06</div>
+          <div><div class="spec-zone">Floor</div><div class="spec-name">7D all-weather cabin liner set</div><div class="spec-code">PART 5JP-061-884 · Raised-edge</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalogue" id="catalogue">
+  <div class="wrap" style="padding-top:100px; padding-bottom:100px;">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Full catalogue</span>
+        <h1 class="section-title">Shop by Brand & Model</h1>
+      </div>
+      <p class="section-desc">Pick a make and model to narrow the shelf — or filter straight by accessory zone.</p>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <span class="filter-label">Brand</span>
+        <select id="brandSelect"></select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Model</span>
+        <select id="modelSelect"></select>
+      </div>
+    </div>
+
+    <div class="chip-row" id="catRow"></div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState" style="display:none;">NO PARTS MATCH THIS FILTER — TRY A DIFFERENT BRAND OR ZONE.</div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Every car, six zones</span>
+        <h1 class="section-title">Accessory Zones</h1>
+      </div>
+      <p class="section-desc">The same six zones apply whether you drive a Virtus GT or a Swift — only the fitment changes.</p>
+    </div>
+    <div class="cat-grid" id="catOverview"></div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h2>Bring in your reg. number, we'll match the fit.</h2>
+    <p>Every part on this shelf is filtered by make, model and generation before it ever reaches your cart — no guesswork, no returns.</p>
+    <a href="#catalogue" class="btn btn-primary">Start Fitting →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:14px;"><span class="dot"></span>GARAGE 01</div>
+        <p style="color:var(--chrome); font-size:13.5px;">A concept showroom layout — one catalogue for every brand, with the Volkswagen Virtus GT fitted as the flagship bay.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shelf</h4>
+        <a href="#catalogue">All brands</a>
+        <a href="#virtus">Virtus GT bay</a>
+        <a href="#categories">Zones</a>
+      </div>
+      <div class="foot-col">
+        <h4>Zones</h4>
+        <a href="#catalogue">Exterior</a>
+        <a href="#catalogue">Interior</a>
+        <a href="#catalogue">Lighting</a>
+      </div>
+      <div class="foot-col">
+        <h4>Info</h4>
+        <a href="#contact">Fitment help</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Garage 01 — concept design, not affiliated with Volkswagen AG.</span>
+      <span class="mono">BUILT AS A LAYOUT DEMO</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Data ----
+  const brands = ["Volkswagen","Skoda","Maruti Suzuki","Hyundai","Tata","Honda","Toyota","Kia","Mahindra"];
+
+  const zones = [
+    {key:"exterior", title:"Exterior Styling", desc:"Grilles, spoilers, diffusers, body kits."},
+    {key:"interior", title:"Interior Comfort", desc:"Seat covers, mats, armrests, trims."},
+    {key:"lighting", title:"Lighting & Electronics", desc:"LED kits, cameras, infotainment."},
+    {key:"protection", title:"Protection & Care", desc:"Body covers, sunshades, polish."},
+    {key:"performance", title:"Performance", desc:"Air filters, exhaust tips, alloy wheels."},
+    {key:"safety", title:"Safety & Security", desc:"Dash cams, trackers, parking sensors."},
+  ];
+
+  const items = [
+    {brand:"Volkswagen", model:"Virtus GT", cat:"exterior", name:"Honeycomb Grille Insert, Gloss Black", code:"5JP-853-651", fit:"GT 1.5L"},
+    {brand:"Volkswagen", model:"Virtus GT", cat:"interior", name:"GT Red-Stitch Leatherette Seat Covers", code:"5JP-061-603-B", fit:"All Virtus"},
+    {brand:"Volkswagen", model:"Virtus GT", cat:"exterior", name:"4-Fin Gloss Rear Diffuser", code:"5JP-807-521", fit:"GT Only"},
+    {brand:"Volkswagen", model:"Virtus GT", cat:"lighting", name:"Sequential LED DRL Strip Kit", code:"5JP-941-699", fit:"All Virtus"},
+    {brand:"Volkswagen", model:"Virtus GT", cat:"performance", name:"Chrome-Tip Dual Exhaust Finishers", code:"5JP-253-115", fit:"GT 1.5L"},
+    {brand:"Volkswagen", model:"Virtus GT", cat:"protection", name:"7D All-Weather Cabin Liner Set", code:"5JP-061-884", fit:"All Virtus"},
+    {brand:"Volkswagen", model:"Virtus GT", cat:"safety", name:"360° Surround-View Camera Kit", code:"5JP-980-201", fit:"All Virtus"},
+    {brand:"Volkswagen", model:"Taigun", cat:"exterior", name:"Side Body Cladding Set", code:"2QF-853-330", fit:"All Taigun"},
+    {brand:"Volkswagen", model:"Taigun", cat:"interior", name:"Chrome Pedal Cover Set", code:"2QF-711-401", fit:"All Taigun"},
+    {brand:"Skoda", model:"Slavia", cat:"interior", name:"Premium Rubber Floor Mats", code:"NU1-061-501", fit:"All Slavia"},
+    {brand:"Skoda", model:"Slavia", cat:"exterior", name:"Door Visor / Wind Deflector Set", code:"NU1-072-193", fit:"All Slavia"},
+    {brand:"Maruti Suzuki", model:"Swift", cat:"protection", name:"All-Weather Body Cover", code:"MSZ-CV-014", fit:"All Swift"},
+    {brand:"Maruti Suzuki", model:"Baleno", cat:"lighting", name:"LED Fog Lamp Upgrade Kit", code:"MSZ-LT-092", fit:"All Baleno"},
+    {brand:"Hyundai", model:"Creta", cat:"safety", name:"Front & Rear Parking Sensor Kit", code:"HYC-PS-221", fit:"All Creta"},
+    {brand:"Hyundai", model:"i20", cat:"interior", name:"Dual-Tone Seat Cover Set", code:"HY2-SC-118", fit:"All i20"},
+    {brand:"Tata", model:"Nexon", cat:"exterior", name:"Roof Rail & Cross Bar Kit", code:"TNX-RR-045", fit:"All Nexon"},
+    {brand:"Tata", model:"Punch", cat:"protection", name:"9D Boot Liner Mat", code:"TPN-BL-077", fit:"All Punch"},
+    {brand:"Honda", model:"City", cat:"performance", name:"Cold Air Intake Filter", code:"HCT-AF-063", fit:"All City"},
+    {brand:"Honda", model:"Amaze", cat:"lighting", name:"Interior Ambient Light Kit", code:"HAM-LT-029", fit:"All Amaze"},
+    {brand:"Toyota", model:"Innova Crysta", cat:"interior", name:"Captain Seat Armrest Cover", code:"TIC-AR-084", fit:"All Innova"},
+    {brand:"Kia", model:"Seltos", cat:"exterior", name:"Front Skid Plate Guard", code:"KSL-SK-052", fit:"All Seltos"},
+    {brand:"Mahindra", model:"Thar", cat:"protection", name:"Snorkel Weather Shield", code:"MTH-SN-011", fit:"All Thar"},
+  ];
+
+  const models = {
+    "Volkswagen": ["Virtus GT","Taigun"],
+    "Skoda": ["Slavia"],
+    "Maruti Suzuki": ["Swift","Baleno"],
+    "Hyundai": ["Creta","i20"],
+    "Tata": ["Nexon","Punch"],
+    "Honda": ["City","Amaze"],
+    "Toyota": ["Innova Crysta"],
+    "Kia": ["Seltos"],
+    "Mahindra": ["Thar"],
+  };
+
+  let state = { brand:"Volkswagen", model:"Virtus GT", cat:"all" };
+
+  // ---- Build brand strip ----
+  const brandRow = document.getElementById("brandRow");
+  brands.forEach(b=>{
+    const el = document.createElement("button");
+    el.className = "brand-chip" + (b==="Volkswagen" ? " active" : "");
+    el.innerHTML = b + (b==="Volkswagen" ? '<span class="tag-vw">GT BAY</span>' : "");
+    el.addEventListener("click", ()=>{
+      state.brand = b; state.model = models[b][0]; state.cat = "all";
+      syncSelects(); render(); document.querySelectorAll(".brand-chip").forEach(c=>c.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});
+    });
+    brandRow.appendChild(el);
+  });
+
+  // ---- Build filter selects ----
+  const brandSelect = document.getElementById("brandSelect");
+  const modelSelect = document.getElementById("modelSelect");
+  brands.forEach(b=>{
+    const o = document.createElement("option"); o.value=b; o.textContent=b; brandSelect.appendChild(o);
+  });
+  brandSelect.value = state.brand;
+  brandSelect.addEventListener("change", ()=>{
+    state.brand = brandSelect.value; state.model = models[state.brand][0];
+    syncSelects(); render();
+  });
+  modelSelect.addEventListener("change", ()=>{ state.model = modelSelect.value; render(); });
+
+  function syncSelects(){
+    brandSelect.value = state.brand;
+    modelSelect.innerHTML = "";
+    models[state.brand].forEach(m=>{
+      const o = document.createElement("option"); o.value=m; o.textContent=m; modelSelect.appendChild(o);
+    });
+    modelSelect.value = state.model;
+  }
+  syncSelects();
+
+  // ---- Build category chips ----
+  const catRow = document.getElementById("catRow");
+  function buildChips(){
+    catRow.innerHTML = "";
+    const allChip = document.createElement("button");
+    allChip.className = "cat-chip" + (state.cat==="all" ? " active" : "");
+    allChip.textContent = "All Zones";
+    allChip.addEventListener("click", ()=>{ state.cat="all"; buildChips(); render(); });
+    catRow.appendChild(allChip);
+    zones.forEach(z=>{
+      const c = document.createElement("button");
+      c.className = "cat-chip" + (state.cat===z.key ? " active" : "");
+      c.textContent = z.title;
+      c.addEventListener("click", ()=>{ state.cat=z.key; buildChips(); render(); });
+      catRow.appendChild(c);
+    });
+  }
+  buildChips();
+
+  // ---- Render grid ----
+  const grid = document.getElementById("grid");
+  const emptyState = document.getElementById("emptyState");
+  function render(){
+    const filtered = items.filter(i=>
+      i.brand===state.brand && i.model===state.model &&
+      (state.cat==="all" || i.cat===state.cat)
+    );
+    grid.innerHTML = "";
+    emptyState.style.display = filtered.length ? "none" : "block";
+    filtered.forEach(i=>{
+      const zoneTitle = zones.find(z=>z.key===i.cat).title;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="card-brand">${i.brand}</span>
+          <span class="card-cat">${zoneTitle}</span>
+        </div>
+        <div>
+          <div class="card-name">${i.name}</div>
+          <div class="card-model">${i.model}</div>
+        </div>
+        <div class="card-foot">
+          <span class="card-code">${i.code}</span>
+          <span class="card-fit">${i.fit}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+  render();
+
+  // ---- Category overview grid ----
+  const catOverview = document.getElementById("catOverview");
+  zones.forEach((z,idx)=>{
+    const cell = document.createElement("div");
+    cell.className = "cat-cell";
+    cell.innerHTML = `
+      <div class="cat-index">ZONE ${String(idx+1).padStart(2,"0")}</div>
+      <div class="cat-title">${z.title}</div>
+      <div class="cat-desc">${z.desc}</div>
+    `;
+    cell.style.cursor = "pointer";
+    cell.addEventListener("click", ()=>{
+      state.cat = z.key; buildChips(); render();
+      document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});
+    });
+    catOverview.appendChild(cell);
+  });
+</script>
+
+</body>
+</html>
